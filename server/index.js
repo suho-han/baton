@@ -1788,6 +1788,11 @@ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(sig, () => proce
 
 await loadExtensions({ toolRegistry: { overrideTool, registerTool } });
 
+const background = process.argv.includes('--background');
+async function notifyLauncher(message) {
+  if (background && process.connected) await new Promise((resolve) => process.send(message, resolve));
+}
+
 let listening;
 try {
   listening = await listen(server, listener, HOST);
@@ -1795,7 +1800,13 @@ try {
   const bound = server.address();
   const isV6 = (bound && typeof bound === 'object' && (bound.family === 'IPv6' || String(bound.address || '').includes(':'))) || String(HOST || '').includes(':');
   setAskEndpoint(`http://${isV6 ? '[::1]' : '127.0.0.1'}:${listening.port}/api/internal/ask`);
+  if (background && !listening.existing) {
+    const { enableBackground } = await import('./background.js');
+    await enableBackground(listener.id, PORT, server);
+  }
+  await notifyLauncher({ port: PORT });
 } catch (e) {
+  await notifyLauncher({ error: e.message });
   console.error(`[baton] ${e.message}`);
   process.exit(1);
 }

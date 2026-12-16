@@ -119,10 +119,11 @@ export function sh(cmd, args, timeout = 6000) {
 /** Open a URL in the user's default browser (used after starting the server locally). */
 export function openBrowser(url) {
   try {
-    if (IS_WIN) spawn('cmd.exe', ['/c', 'start', '""', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
-    else if (IS_MAC) spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
-    else if (IS_WSL) spawn('cmd.exe', ['/c', 'start', '""', url], { detached: true, stdio: 'ignore' }).unref();
-    else spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
+    const cmd = IS_WIN || IS_WSL ? 'cmd.exe' : IS_MAC ? 'open' : 'xdg-open';
+    const args = IS_WIN || IS_WSL ? ['/c', 'start', '""', url] : [url];
+    const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true });
+    child.on('error', () => {}); // no desktop opener on a headless host
+    child.unref();
   } catch { /* headless */ }
 }
 

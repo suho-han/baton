@@ -149,7 +149,7 @@ Git과 **Node.js 22.13 이상**이 필요해요. Node.js가 없으면 설치 스
 
 | 다시 열기 | 방법 |
 |---|---|
-| macOS · Linux · WSL | 터미널에서 `baton` |
+| macOS · Linux · WSL | `baton`으로 백그라운드 실행과 대시보드 열기 · `baton start`로 실행만 하기 · `baton status`로 주소 확인 · `baton stop`으로 종료 |
 | Windows | 시작 메뉴 또는 바탕화면의 **Baton** 아이콘 |
 | 로그인할 때 자동 실행 | **시작하기 → 자동 시작** 켜기 |
 
