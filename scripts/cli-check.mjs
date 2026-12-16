@@ -6,10 +6,10 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { listenerConfig } from '../server/listener.js';
 import { selfIsolate } from './lib-test-home.mjs';
 
 const home = selfIsolate(import.meta.url);
+const { listenerConfig } = await import('../server/listener.js');
 const baton = path.join(home, 'baton');
 fs.symlinkSync(path.resolve('scripts/baton'), baton);
 const peer = http.createServer((req, res) => res.end(JSON.stringify({ id: 'another installation' })));
