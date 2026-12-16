@@ -25,7 +25,7 @@ try {
     for (const file of await fs.readdir(path.join(app, dir))) if (/\.(?:m?js|cjs)$/.test(file)) run(['--check', path.join(dir, file)]);
   }
   const checks = ['test-safety', 'i18n', 'permissions', 'choice-parser', 'ask-mcp', 'attention', 'update-alerts', 'windows-install', 'chat-images', 'opencode-storage', 'opencode-live', 'live-cache', 'opencode-models', 'codex-fallback', 'access', 'extensions', 'codex-index', 'agy-index', 'skill-create', 'mcp-install', 'listener', 'compat-remote', 'compat-contracts', 'compat-weekly', 'session-restore', 'runner', 'routines', 'memory', 'projects', 'worktree', 'watch', 'project-git-servers', 'server-card', 'push', 'terminal'];
-  if (process.platform !== 'win32') checks.push('mention', 'folder'); // creating symlinks requires Windows privileges
+  if (process.platform !== 'win32') checks.push('mention', 'folder', 'cli'); // creating symlinks requires Windows privileges
   for (const name of checks) run(['--no-warnings', `scripts/${name}-check.mjs`]);
   run(['--no-warnings', 'scripts/ci-boot.mjs']);
 } finally { await fs.rm(tmp, { recursive: true, force: true, maxRetries: 5 }); }

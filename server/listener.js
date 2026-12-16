@@ -17,7 +17,7 @@ export function listenerConfig(root, platform = process.platform, explicit = pro
   const id = crypto.createHash('sha256').update(JSON.stringify([fs.realpathSync(root), platform, os.hostname(), os.homedir()])).digest('hex');
   return { file, id, platform, explicit: Boolean(explicit), port: Number(explicit || (validPort(saved) && saved) || defaultPort(platform)) };
 }
-async function identify(host, port, id) {
+export async function identify(host, port, id) {
   try {
     const hostname = host === '0.0.0.0' ? '127.0.0.1' : host === '::' ? '[::1]' : host.includes(':') ? `[${host}]` : host;
     const r = await fetch(`http://${hostname}:${port}/api/instance`, { signal: AbortSignal.timeout(800), redirect: 'error' });

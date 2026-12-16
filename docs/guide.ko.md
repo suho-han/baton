@@ -55,6 +55,7 @@ CLI를 설치하면 기존 세션이 바로 나타나요.
 
 - **Windows** — 시작 메뉴(또는 바탕화면)의 **Baton** 아이콘을 누르세요. Baton이 최소화된 창으로 켜지고(그 창을 닫으면 꺼져요), 이미 켜져 있으면 대시보드만 열어요.
 - **macOS · Linux · WSL** — 터미널을 열고 `baton`을 입력하세요. 동작은 같고 **Ctrl+C**로 꺼요. (설치할 때 `~/.local/bin`에 추가돼요. 명령을 못 찾으면 `~/baton/scripts/baton`을 실행하세요.)
+  이 설치본의 대시보드 주소는 `baton status`로 확인해요(꺼져 있으면 종료 코드 1). 명령 목록은 `baton help`, `baton -h`, `baton --help`로 볼 수 있어요.
 
 ### Windows: WSL에 설치하기 (단계별)
 
