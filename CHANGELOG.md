@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Baton CLI status and help.** On macOS, Linux and WSL, use `baton status` to find the running dashboard and `baton help` (or `-h`) to list commands.
+
 ## [0.20.0] - 2026-12-16
 
 ### Added

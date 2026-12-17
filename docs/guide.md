@@ -55,6 +55,7 @@ Existing sessions show up as soon as a CLI is installed.
 
 - **Windows** — click **Baton** in the Start menu (or the Baton icon on the desktop). It starts Baton in a minimized window (close that window to stop it), or just opens the dashboard when Baton is already running.
 - **macOS · Linux · WSL** — open a terminal and type `baton`. Same behavior; **Ctrl+C** stops it. (The installer adds this command to `~/.local/bin`; if it isn't found, run `~/baton/scripts/baton`.)
+  Use `baton status` to print this installation’s dashboard URL (exit code 1 if stopped). Run `baton help`, `baton -h` or `baton --help` to list commands.
 
 ### Windows: install in WSL, step by step
 

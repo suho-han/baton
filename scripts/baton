@@ -5,4 +5,5 @@
 set -euo pipefail
 cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.."
 command -v node >/dev/null 2>&1 || { echo "baton: Node.js was not found. Run $PWD/scripts/setup.sh to install it." >&2; exit 1; }
-exec node --no-warnings server/index.js --open "$@"
+if (( $# == 0 )); then exec node --no-warnings server/index.js --open; fi
+exec node --no-warnings scripts/baton.mjs "$@"
