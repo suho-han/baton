@@ -54,7 +54,8 @@ Existing sessions show up as soon as a CLI is installed.
 **Closed the dashboard or stopped Baton?** You don't need to remember the port or the folder:
 
 - **Windows** — click **Baton** in the Start menu (or the Baton icon on the desktop). It starts Baton in a minimized window (close that window to stop it), or just opens the dashboard when Baton is already running.
-- **macOS · Linux · WSL** — open a terminal and type `baton`. Same behavior; **Ctrl+C** stops it. (The installer adds this command to `~/.local/bin`; if it isn't found, run `~/baton/scripts/baton`.)
+- **macOS · Linux · WSL** — run `baton` to start Baton in the background and open the dashboard. If already running, it just opens the dashboard. You can close the terminal. (The installer adds this command to `~/.local/bin`; if it isn't found, run `~/baton/scripts/baton`.)
+  Use `baton start` to skip the browser and `baton stop` to stop a CLI or installer launch. This leaves login services and foreground sessions alone. For foreground logs and **Ctrl+C**, run `npm start` from the installation folder.
   Use `baton status` to print this installation’s dashboard URL (exit code 1 if stopped). Run `baton help`, `baton -h` or `baton --help` to list commands.
 
 ### Windows: install in WSL, step by step
@@ -66,7 +67,7 @@ Codex and Antigravity work best when Baton runs inside WSL (Linux on Windows). Y
    ```bash
    curl -fsSL https://raw.githubusercontent.com/SongKye/baton/main/scripts/install.sh | bash
    ```
-   It asks before installing Node.js, then starts Baton and opens **http://localhost:7420** in your Windows browser. Keep the Ubuntu window open while you use Baton; **Ctrl+C** stops it.
+   It asks before installing Node.js, then starts Baton and opens **http://localhost:7420** in your Windows browser. You can close the terminal. Baton stops when you run `baton stop` or shut down WSL.
 3. **Start it again later.** Open Ubuntu and type:
    ```bash
    baton
@@ -78,7 +79,7 @@ Codex and Antigravity work best when Baton runs inside WSL (Linux on Windows). Y
    systemd=true
    ```
 4. **Update.** Check for a new version at the bottom of Settings and press **Update now**, or run the install line again.
-5. **Remove.** Turn off Start on login in Get started, then run `rm -rf ~/baton ~/.local/bin/baton`. Your CLIs and their sessions stay.
+5. **Remove.** Turn off Start on login in Get started, stop the background server with `baton stop`, then run `rm -rf ~/baton ~/.local/bin/baton`. Your CLIs and their sessions stay.
 
 To change Baton's own code, use a `git clone` of `main` instead. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 

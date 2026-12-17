@@ -82,9 +82,7 @@ link_command() {
 }
 link_command
 
-# 5) Start
-say "Starting Baton (Ctrl+C to stop). The server will print and open its address."
-say "Tip: turn on “Start Baton when you log in” in Get started so you don't need this terminal."
-ARGS=(--no-warnings server/index.js)
-(( OPEN )) && ARGS+=(--open)
-exec node "${ARGS[@]}"
+# 5) Use the same background launcher for installation and later starts.
+say "Starting Baton in the background. Run 'baton stop' to stop it."
+if (( OPEN )); then exec node --no-warnings scripts/baton.mjs; fi
+exec node --no-warnings scripts/baton.mjs start

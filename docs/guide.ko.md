@@ -54,7 +54,8 @@ CLI를 설치하면 기존 세션이 바로 나타나요.
 **대시보드를 닫았거나 Baton이 꺼졌다면?** 포트 번호나 폴더를 기억할 필요 없어요.
 
 - **Windows** — 시작 메뉴(또는 바탕화면)의 **Baton** 아이콘을 누르세요. Baton이 최소화된 창으로 켜지고(그 창을 닫으면 꺼져요), 이미 켜져 있으면 대시보드만 열어요.
-- **macOS · Linux · WSL** — 터미널을 열고 `baton`을 입력하세요. 동작은 같고 **Ctrl+C**로 꺼요. (설치할 때 `~/.local/bin`에 추가돼요. 명령을 못 찾으면 `~/baton/scripts/baton`을 실행하세요.)
+- **macOS · Linux · WSL** — `baton`을 입력하면 백그라운드에서 실행하고 대시보드를 열어요. 이미 켜져 있으면 대시보드만 열어요. 터미널은 닫아도 돼요. (설치할 때 `~/.local/bin`에 추가돼요. 명령을 못 찾으면 `~/baton/scripts/baton`을 실행하세요.)
+  브라우저를 열지 않고 실행하려면 `baton start`를 쓰세요. `baton stop`은 설치 명령이나 CLI로 시작한 백그라운드 서버만 종료해요. 로그인 자동 시작 서비스와 터미널에서 실행한 `npm start`는 그대로 둬요. 실행 로그를 보면서 **Ctrl+C**로 끄려면 설치 폴더에서 `npm start`를 쓰세요.
   이 설치본의 대시보드 주소는 `baton status`로 확인해요(꺼져 있으면 종료 코드 1). 명령 목록은 `baton help`, `baton -h`, `baton --help`로 볼 수 있어요.
 
 ### Windows: WSL에 설치하기 (단계별)
@@ -66,7 +67,7 @@ Codex와 Antigravity는 Baton을 WSL(Windows 안의 Linux)에서 돌릴 때 가�
    ```bash
    curl -fsSL https://raw.githubusercontent.com/SongKye/baton/main/scripts/install.sh | bash
    ```
-   Node.js가 필요하면 설치할지 물어보고, 끝나면 Baton을 켜고 Windows 브라우저에서 **http://localhost:7420** 을 열어요. 쓰는 동안 Ubuntu 창은 열어 두세요. **Ctrl+C**를 누르면 꺼져요.
+   Node.js가 필요하면 설치할지 물어보고, 끝나면 Baton을 켜고 Windows 브라우저에서 **http://localhost:7420** 을 열어요. 터미널은 닫아도 돼요. `baton stop`을 실행하거나 WSL을 종료하면 꺼져요.
 3. **다음에 다시 켜기.** Ubuntu를 열고 입력하세요.
    ```bash
    baton
@@ -78,7 +79,7 @@ Codex와 Antigravity는 Baton을 WSL(Windows 안의 Linux)에서 돌릴 때 가�
    systemd=true
    ```
 4. **업데이트.** 설정 맨 아래 버전 항목에서 직접 확인한 뒤 **지금 업데이트**를 누르거나, 설치 명령을 다시 실행하세요.
-5. **삭제.** 시작하기에서 자동 시작을 끄고 `rm -rf ~/baton ~/.local/bin/baton`을 실행하세요. CLI와 대화 기록은 그대로 남아요.
+5. **삭제.** 시작하기에서 자동 시작을 끄고 `baton stop`으로 백그라운드 서버를 종료한 뒤 `rm -rf ~/baton ~/.local/bin/baton`을 실행하세요. CLI와 대화 기록은 그대로 남아요.
 
 Baton 코드를 직접 고치려면 `main`을 `git clone`해서 쓰세요. [CONTRIBUTING.md](../CONTRIBUTING.md)를 보세요.
 

@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - **Baton CLI status and help.** On macOS, Linux and WSL, use `baton status` to find the running dashboard and `baton help` (or `-h`) to list commands.
 
+### Changed
+- **Close the terminal after starting Baton.** On macOS, Linux and WSL, the installer and `baton` now run the dashboard in the background. Use `baton start` to skip the browser and `baton stop` to stop the background server. `npm start` stays in the foreground.
+
 ## [0.20.0] - 2026-12-16
 
 ### Added

@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
-# The `baton` command (setup.sh links it into ~/.local/bin):
-# starts Baton and opens the dashboard, or just opens the dashboard when Baton is already running.
-# Baton then runs in this terminal; Ctrl+C stops it.
+# setup.sh links this launcher into ~/.local/bin.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.."
 command -v node >/dev/null 2>&1 || { echo "baton: Node.js was not found. Run $PWD/scripts/setup.sh to install it." >&2; exit 1; }
-if (( $# == 0 )); then exec node --no-warnings server/index.js --open; fi
 exec node --no-warnings scripts/baton.mjs "$@"

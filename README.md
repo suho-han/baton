@@ -149,7 +149,7 @@ Open an existing conversation in **Sessions**, start a **New session** (in the m
 
 | Open it again | How |
 |---|---|
-| macOS · Linux · WSL | Type `baton` in a terminal |
+| macOS · Linux · WSL | `baton` starts in the background and opens the dashboard. Use `baton start` to skip the browser, `baton status` to find the URL and `baton stop` to stop it. |
 | Windows | Click **Baton** in the Start menu or on the desktop |
 | Start automatically | Enable **Get started → Start on login** |
 
